@@ -1,0 +1,107 @@
+{
+  "world": "emergency_department",
+  "model": "rounds_nurse",
+  "speed": 0.6,
+  "yaw_offset": 0.0,
+  "waypoints": [
+    {
+      "x": -6,
+      "y": -9.3,
+      "pause": 5,
+      "label": "Urgent care"
+    },
+    {
+      "x": -6,
+      "y": -6.2,
+      "pause": 0
+    },
+    {
+      "x": -6,
+      "y": -5.5,
+      "pause": 10,
+      "label": "Intentional middle-of-hall waiting test"
+    },
+    {
+      "x": -6.5,
+      "y": -4.8,
+      "pause": 0
+    },
+    {
+      "x": -6.5,
+      "y": -1.7,
+      "pause": 5,
+      "label": "Opposite treatment room"
+    },
+    {
+      "x": -6.5,
+      "y": -4.8,
+      "pause": 0
+    },
+    {
+      "x": -6.5,
+      "y": -6.2,
+      "pause": 0
+    },
+    {
+      "x": 0,
+      "y": -6.2,
+      "pause": 0
+    },
+    {
+      "x": 3.8,
+      "y": -6.2,
+      "pause": 0
+    },
+    {
+      "x": 3.8,
+      "y": -7.8,
+      "pause": 0
+    },
+    {
+      "x": 13.8,
+      "y": -7.8,
+      "pause": 0
+    },
+    {
+      "x": 13.8,
+      "y": -3.5,
+      "pause": 0
+    },
+    {
+      "x": 12.8,
+      "y": -3.5,
+      "pause": 8,
+      "label": "Nurses' desk"
+    },
+    {
+      "x": 13.8,
+      "y": -3.5,
+      "pause": 0
+    },
+    {
+      "x": 13.8,
+      "y": -7.8,
+      "pause": 0
+    },
+    {
+      "x": 3.8,
+      "y": -7.8,
+      "pause": 0
+    },
+    {
+      "x": 3.8,
+      "y": -6.2,
+      "pause": 0
+    },
+    {
+      "x": 0,
+      "y": -6.2,
+      "pause": 0
+    },
+    {
+      "x": -6,
+      "y": -6.2,
+      "pause": 0
+    }
+  ]
+}

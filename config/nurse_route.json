@@ -1,0 +1,82 @@
+{
+  "world": "emergency_department",
+  "model": "route_nurse",
+  "speed": 0.6,
+  "yaw_offset": 0.0,
+  "waypoints": [
+    {
+      "x": -1,
+      "y": 4.8,
+      "pause": 3,
+      "label": "Start"
+    },
+    {
+      "x": -1,
+      "y": 5.3,
+      "pause": 0
+    },
+    {
+      "x": -1,
+      "y": 9.3,
+      "pause": 5,
+      "label": "Room 2"
+    },
+    {
+      "x": -1,
+      "y": 5.3,
+      "pause": 0
+    },
+    {
+      "x": 1.5,
+      "y": 5.3,
+      "pause": 0
+    },
+    {
+      "x": 3.2,
+      "y": 5.4,
+      "pause": 0
+    },
+    {
+      "x": 4.2,
+      "y": 6.3,
+      "pause": 10,
+      "label": "Intentional stretcher/cart waiting test"
+    },
+    {
+      "x": 5,
+      "y": 6.7,
+      "pause": 0
+    },
+    {
+      "x": 5,
+      "y": 9.3,
+      "pause": 5,
+      "label": "Room 3"
+    },
+    {
+      "x": 5,
+      "y": 6.7,
+      "pause": 0
+    },
+    {
+      "x": 4.2,
+      "y": 6.3,
+      "pause": 0
+    },
+    {
+      "x": 3.2,
+      "y": 5.4,
+      "pause": 0
+    },
+    {
+      "x": 1.5,
+      "y": 5.3,
+      "pause": 0
+    },
+    {
+      "x": -1,
+      "y": 5.3,
+      "pause": 0
+    }
+  ]
+}

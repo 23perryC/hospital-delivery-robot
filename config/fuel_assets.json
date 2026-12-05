@@ -1,0 +1,43 @@
+{
+  "description": "Fuel dependencies referenced by the hospital world. Unversioned includes follow the version downloaded by Fuel; the inline nurse meshes also require Scrubs version 2.",
+  "models": [
+    {
+      "owner": "OpenRobotics",
+      "name": "IVStand",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/IVStand"
+    },
+    {
+      "owner": "OpenRobotics",
+      "name": "InstrumentCart1",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/InstrumentCart1"
+    },
+    {
+      "owner": "OpenRobotics",
+      "name": "MetalCabinet",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/MetalCabinet"
+    },
+    {
+      "owner": "OpenRobotics",
+      "name": "PatientWheelChair",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/PatientWheelChair"
+    },
+    {
+      "owner": "OpenRobotics",
+      "name": "Scrubs",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Scrubs",
+      "required_versions": [
+        "2"
+      ]
+    },
+    {
+      "owner": "OpenRobotics",
+      "name": "TrolleyBed",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBed"
+    },
+    {
+      "owner": "OpenRobotics",
+      "name": "TrolleyBedPatient",
+      "url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBedPatient"
+    }
+  ]
+}
