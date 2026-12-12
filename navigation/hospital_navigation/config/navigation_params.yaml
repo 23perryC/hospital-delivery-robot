@@ -1,0 +1,13 @@
+navigation_node:
+  ros__parameters:
+    use_sim_time: true
+    # false = map made with sdf_to_map (already in Gazebo world coords).
+    # true  = map made by driving with SLAM (map origin = robot_start).
+    waypoints_in_world_frame: false
+    start_name: robot_start
+    initial_pose: robot_home
+    home: pharmacy                  # pick up meds here; return here when idle
+    return_home_when_idle: true
+    max_wait_s: 20.0                # nurses pause up to 10 s, so 20 s lets them pass first
+    max_retries: 2
+    log_file: /tmp/nav_results.csv
