@@ -5,78 +5,47 @@
   "yaw_offset": 0.0,
   "waypoints": [
     {
-      "x": -1,
-      "y": 4.8,
-      "pause": 3,
-      "label": "Start"
-    },
-    {
-      "x": -1,
-      "y": 5.3,
-      "pause": 0
-    },
-    {
-      "x": -1,
+      "x": 5.0,
       "y": 9.3,
       "pause": 5,
-      "label": "Room 2"
+      "label": "Room 3 - Start"
     },
     {
-      "x": -1,
-      "y": 5.3,
-      "pause": 0
+      "x": 4.9,
+      "y": 6.9,
+      "label": "Hall Outside Room 3"
     },
     {
-      "x": 1.5,
-      "y": 5.3,
-      "pause": 0
+      "x": 6.9,
+      "y": 4.6,
+      "label": "Between Rooms 3, 6, 7"
     },
     {
-      "x": 3.2,
-      "y": 5.4,
-      "pause": 0
-    },
-    {
-      "x": 4.2,
-      "y": 6.3,
-      "pause": 10,
-      "label": "Intentional stretcher/cart waiting test"
-    },
-    {
-      "x": 5,
-      "y": 6.7,
-      "pause": 0
-    },
-    {
-      "x": 5,
-      "y": 9.3,
+      "x": 16.3,
+      "y": 2.0,
       "pause": 5,
-      "label": "Room 3"
+      "label": "Room 6"
     },
     {
-      "x": 5,
-      "y": 6.7,
-      "pause": 0
+      "x": 14.0,
+      "y": 2.0,
+      "label": "Hall Outside Room 6"
     },
     {
-      "x": 4.2,
-      "y": 6.3,
-      "pause": 0
+      "x": 14.0,
+      "y": 7.8,
+      "label": "Hall Outside Room 7"
     },
     {
-      "x": 3.2,
-      "y": 5.4,
-      "pause": 0
+      "x": 16.3,
+      "y": 8.0,
+      "pause": 5,
+      "label": "Room 7"
     },
     {
-      "x": 1.5,
-      "y": 5.3,
-      "pause": 0
-    },
-    {
-      "x": -1,
-      "y": 5.3,
-      "pause": 0
+      "x": 5.7,
+      "y": 6.4,
+      "label": "Hall Near Room 3"
     }
   ]
 }

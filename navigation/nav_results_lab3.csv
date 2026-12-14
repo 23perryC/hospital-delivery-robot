@@ -1,0 +1,11 @@
+goal,outcome,travel_time_s,final_error_m,blocked_waits,retries
+patient_3,succeeded,1228.3,0.251,0,2
+pharmacy,succeeded,328.9,0.321,0,0
+patient_3,succeeded,396.8,0.463,0,1
+pharmacy,failed,682.3,,0,2
+patient_3,succeeded,756.5,0.425,0,0
+pharmacy,succeeded,458.4,0.217,0,0
+patient_1,failed,119.3,,0,2
+urgent_care,failed,112.0,,0,2
+patient_5,failed,119.0,,0,2
+pharmacy,failed,116.0,,0,2
