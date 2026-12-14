@@ -1,0 +1,11 @@
+navigation_node:
+  ros__parameters:
+    use_sim_time: true
+    waypoints_in_world_frame: false
+    start_name: robot_start
+    initial_pose: robot_home
+    home: pharmacy
+    return_home_when_idle: false
+    max_wait_s: 20.0
+    max_retries: 2
+    log_file: /tmp/nav_results.csv
