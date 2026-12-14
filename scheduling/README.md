@@ -2,47 +2,16 @@
 
 The scheduler accepts urgent and routine jobs, sends the robot to `pharmacy` for each pickup, and sends it to the requested room after the pickup waypoint reports arrival. Pickup is simulated by that arrival event. Urgent jobs go ahead of queued routine jobs, and jobs with the same priority run in submission order. The robot finishes the active job before starting another. The queue and job IDs live in memory for the duration of the node.
 
-## 1. Create the branch and import the files
+## 1. Lab setup
 
-Put `delivery-scheduling.zip` in `~/Downloads` **on the Linux machine**. If Linux has a desktop or a browser, you can download the ZIP there. If you connect remotely over SSH, run `mkdir -p ~/Downloads` in the remote Linux shell, then run this in **local Windows PowerShell**. Replace `YOUR_USER@YOUR_HOST` with the same SSH destination you normally use.
-
-```powershell
-scp 'C:\Users\jjkhu\Documents\Codex\2026-12-13\are-y\outputs\delivery-scheduling.zip' 'YOUR_USER@YOUR_HOST:~/Downloads/'
-```
-
-If you connect through a browser lab, use its file-upload feature. In VS Code Remote SSH, open the remote `Downloads` folder and upload the ZIP through the Explorer. Back in the remote terminal, run `ls -lh ~/Downloads/delivery-scheduling.zip` to verify the transfer. Run the remaining commands on remote Linux. If you have a terminal-only session, you can complete the Python tests and ROS smoke test there. For the Gazebo test below, use the lab's remote desktop or another session that can display the Gazebo window and its **Play** control.
-
-If you do not have a clone yet, make one with these commands. If you already have a clone, use its path in the `cd` command below.
-
-```bash
-cd ~
-git clone https://github.com/23perryC/hospital-delivery-robot.git
-```
-
-From the repository root, check `git status --short`. If it lists work in progress, keep it in its existing branch or commit it before continuing. Then create the branch from the latest `main` fetched from GitHub.
-
-```bash
-cd ~/hospital-delivery-robot
-git status --short
-git fetch origin main
-git switch --no-track -c delivery-scheduling origin/main
-unzip ~/Downloads/delivery-scheduling.zip -d .
-git status --short
-```
-
-If you already created `delivery-scheduling`, use `git switch delivery-scheduling` and check `git log -5 --oneline` before importing. If `unzip` asks to overwrite an existing file, choose `N` to preserve the existing files and compare the two copies. The ZIP adds `scheduling/README.md` and `scheduling/hospital_delivery_scheduler/`. Keep the entire package directory, including the empty file in `resource/`. Its main files are:
-
-| Path within `scheduling/hospital_delivery_scheduler/` | Purpose |
-| --- | --- |
-| `hospital_delivery_scheduler/scheduler.py` | Priority queue and pharmacy-to-room sequencing |
-| `hospital_delivery_scheduler/scheduler_node.py` | ROS topics and per-job status |
-| `config/navigation_scheduler_params.yaml` | Navigation parameters with automatic pharmacy return disabled |
-| `package.xml`, `setup.py`, `setup.cfg`, `resource/` | ROS 2 package metadata and executable entry point |
-| `test/` | Python queue tests and ROS topic smoke test |
+Run these commands from a checkout of the repository on a Linux lab machine
+with ROS 2 Jazzy, Gazebo Sim 8, Nav2, TurtleBot3 packages, Python 3, and colcon
+already available.
 
 ## 2. Build the ROS 2 packages
 
-These commands assume the team's ROS 2 Jazzy setup on Linux. The simulation also uses Gazebo Sim 8, TurtleBot3 and Nav2. Start by checking that Jazzy and `colcon` are available. The build below uses a separate workspace and reads source files directly from the repo.
+The build uses a separate workspace and reads source files from the repository.
+Set `repo` to your checkout path if it differs from the example.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -58,7 +27,7 @@ source install/setup.bash
 ros2 pkg executables hospital_delivery_scheduler
 ```
 
-The last command should list `hospital_delivery_scheduler delivery_scheduler_node`. Set `repo` to your actual clone path if it differs. If `/opt/ros/jazzy/setup.bash` is missing, use the school machine's ROS setup path or follow the [ROS 2 Jazzy Ubuntu install guide](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). If `colcon` is missing on a machine you administer, the Ubuntu package is `python3-colcon-common-extensions`. For any failed build, check the first error before running another command.
+The last command should list `hospital_delivery_scheduler delivery_scheduler_node`.
 
 ## 3. Test the queue before opening Gazebo
 
