@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Shared setup for the school-lab launch scripts.
+# Shared setup for the launch scripts.
 PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ROS_SETUP="${ROS_SETUP:-/opt/ros/jazzy/setup.bash}"
 
 if [[ ! -r "$ROS_SETUP" ]]; then
     echo "ROS setup not found: $ROS_SETUP" >&2
-    echo "Use a Jazzy-equipped CSE machine, or set ROS_SETUP to its setup.bash." >&2
+    echo "Install ROS 2 Jazzy or set ROS_SETUP to its setup.bash." >&2
     return 1
 fi
 
