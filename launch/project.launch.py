@@ -40,11 +40,15 @@ def generate_launch_description():
     params = ROOT / 'scheduling/hospital_delivery_scheduler/config/navigation_scheduler_params.yaml'
     locations = Path(get_package_share_directory('hospital_navigation')) / 'config/emergency_spacious_locations.json'
     home = json.loads(locations.read_text())['robot_home']
-    world = ExecuteProcess(cmd=['gz', 'sim', '-r', str(ROOT / 'worlds/emergency_two_nurses.sdf')],
+    world = ExecuteProcess(cmd=['gz', 'sim', '-s', '-r', str(ROOT / 'worlds/emergency_two_nurses.sdf')],
                            output='screen', on_exit=stopped)
     spawn = include('hospital_navigation', 'spawn_robot.launch.py', world='emergency_department',
                     **{key: str(home[key]) for key in ('x', 'y', 'yaw')})
     # The manual wrapper requires a TTY. Its actual route program needs none.
+    gui = ExecuteProcess(
+        cmd=['env', '-u', 'LIBGL_ALWAYS_SOFTWARE', 'gz', 'sim', '-g'],
+        output='screen', on_exit=stopped)
+
     nurses = ExecuteProcess(cmd=[sys.executable, str(ROOT / 'scripts/two_nurse_routes.py')],
                             output='screen', on_exit=stopped)
     lidar = Node(package='hospital_perception', executable='obstacle_detection_node',
@@ -59,7 +63,7 @@ def generate_launch_description():
     return LaunchDescription([
         world,
         after('world', spawn,
-              after('robot', nurses, lidar, nav2,
+              after('robot', gui, nurses, lidar, nav2,
                     after('nav2', adapter,
                           after('localization', scheduler,
                                 after('scheduler', ready)))))
