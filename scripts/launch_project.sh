@@ -12,8 +12,13 @@ set +u
 source "$workspace/install/setup.bash"
 set -u
 export TURTLEBOT3_MODEL=burger PYTHONUNBUFFERED=1
+# Isolate every run from old Gazebo servers and their clock publishers.
+export GZ_PARTITION="hospital_${USER:-user}_$$_$(date +%s)"
+echo "Gazebo partition: $GZ_PARTITION"
 if [[ "${SOFTWARE_RENDERING:-0}" == 1 ]]; then
     export LIBGL_ALWAYS_SOFTWARE=1
+else
+    unset LIBGL_ALWAYS_SOFTWARE
 fi
 python3 scripts/check_environment.py --runtime --assets
 command -v ros2 >/dev/null || { echo "Missing ros2 CLI. Check ROS_SETUP." >&2; exit 1; }
