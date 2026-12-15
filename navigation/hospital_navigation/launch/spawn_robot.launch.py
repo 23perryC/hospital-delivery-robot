@@ -9,6 +9,7 @@ Default pose = robot_start from emergency_spacious_locations.json
 (world x=4.5, y=-6.0, yaw=1.5708).
 """
 import os
+import tempfile
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -33,9 +34,12 @@ def generate_launch_description():
     models_dir = os.path.join(tb3_gz, 'models')
     with open(model_sdf) as f:
         sdf = f.read().replace('model://', f'file://{models_dir}/')
-    model_sdf = f'/tmp/turtlebot3_{model}_abs.sdf'
-    with open(model_sdf, 'w') as f:
+    # Keep the file available until the separate Gazebo spawn process reads it.
+    with tempfile.NamedTemporaryFile(
+        mode='w', prefix=f'turtlebot3_{model}_abs_', suffix='.sdf', delete=False
+    ) as f:
         f.write(sdf)
+        model_sdf = f.name
 
     world = LaunchConfiguration('world')
     x = LaunchConfiguration('x')
