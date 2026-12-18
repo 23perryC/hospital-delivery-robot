@@ -3,26 +3,29 @@ import math
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-
+from rclpy.parameter import Parameter
+from rcl_interfaces.msg import SetParametersResult
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool
+
 
 class ObstacleDetectionNode(Node):
     def __init__(self):
         super().__init__('obstacle_detection_node')
 
-        # Parameters that can be adjusted without changing the code
         self.declare_parameter('scan_topic', '/scan')
         self.declare_parameter('blocked_distance', 1.0)
         self.declare_parameter('front_angle', 45.0)
 
         self.scan_topic = self.get_parameter('scan_topic').value
+        
         self.blocked_distance = float(
             self.get_parameter('blocked_distance').value
         )
         self.front_angle = math.radians(
             float(self.get_parameter('front_angle').value)
         )
+        self.add_on_set_parameters_callback(self.parameter_callback)
 
         # Tell ros2 to call scan_callback() whenever a new LiDAR message arrives
         self.scan_subscription = self.create_subscription(
@@ -42,6 +45,32 @@ class ObstacleDetectionNode(Node):
         self.get_logger().info(
             f'Obstacle detector started. Listening to {self.scan_topic}'
         )
+
+    # Called by ROS2 whenever a parameter on this node is changed
+    # at runtime. Validates the new values and updates the
+    # instance variables if they are valid.
+    def parameter_callback(self, params):
+        for param in params:
+            if param.name == 'blocked_distance':
+                if param.value <= 0:
+                    return SetParametersResult(
+                        successful=False,
+                        reason='blocked_distance must be positive'
+                    )
+                
+                self.blocked_distance = float(param.value)
+
+            elif param.name == 'front_angle':
+                if not 0 < param.value <= 180:
+                    return SetParametersResult(
+                        successful=False,
+                        reason='front_angle must be between 0 and 180'
+                    )
+
+                self.front_angle = math.radians(float(param.value))
+
+        return SetParametersResult(successful=True)
+
 
     # Check whether something is blocking the robot's path ahead
     def scan_callback(self, msg):
