@@ -91,9 +91,9 @@ class NavigationExperimentRunner(Node):
         ]
 
         future = self.param_client.set_parameters(params)
-        results = self.spin_until(future)
+        response = self.spin_until(future)
 
-        for result in results:
+        for result in response.results:
             if not result.successful:
                 raise RuntimeError(f'Parameter update failed: {result.reason}')
 
